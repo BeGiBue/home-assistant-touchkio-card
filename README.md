@@ -14,24 +14,24 @@ Home Assistant card for [TouchKio](https://github.com/leukipp/touchkio): control
 
 ### Features
 
-- Display brightness slider; tapping the icon turns the display on or off
+- Display brightness slider. Tapping the icon turns the display on or off
 - On-screen keyboard, kiosk mode and theme as tiles
 - Page selection from all Home Assistant dashboards and their views
-- Processor temperature, CPU, RAM and package updates with warning colors; tap **Packages** to list available system updates
+- Processor temperature, CPU, RAM and package updates with warning colors. Tap **Packages** to list available system updates
 - Network address and uptime
 - App update row with an **Install** button when supported
-- Refresh, reboot and shutdown; reboot and shutdown need a second tap
+- Refresh, reboot and shutdown. Reboot and shutdown need a second tap
 - Compact view for small portrait displays such as a Raspberry Pi 7" in portrait
-- Follows your theme; empty entity fields hide their section
+- Follows your theme. Empty entity fields hide their section
 
-The card is shown in German when Home Assistant is set to German, and in English otherwise.
+The card uses German when Home Assistant is set to German and English otherwise.
 
 ### Requirements
 
-- Home Assistant with custom card support and the TouchKio entities; the card does not set up the device integration itself.
+- Home Assistant with custom card support and the TouchKio entities. The card does not set up the device integration itself.
 - Actions run with the signed-in user's permissions. Page selection only shows dashboards the session may read. App installation, reboot and shutdown need matching device entities and services.
 
-Independent community project, not affiliated with TouchKio or Home Assistant. License: [AGPL-3.0-only](https://github.com/BeGiBue/home-assistant-touchkio-card/blob/main/LICENSE).
+Independent community project with no affiliation to TouchKio or Home Assistant. License: [AGPL-3.0-only](https://github.com/BeGiBue/home-assistant-touchkio-card/blob/main/LICENSE).
 
 ## Deutsch
 
@@ -43,21 +43,21 @@ Home-Assistant-Karte für [TouchKio](https://github.com/leukipp/touchkio): Steue
 
 ### Funktionen
 
-- Display-Helligkeit per Slider; Tippen auf das Symbol schaltet das Display ein oder aus
+- Display-Helligkeit per Slider. Tippen auf das Symbol schaltet das Display ein oder aus
 - Bildschirmtastatur, Kiosk-Modus und Theme als Kacheln
 - Seitenauswahl aus allen Home-Assistant-Dashboards und deren Ansichten
-- Prozessor-Temperatur, CPU, RAM und Paket-Updates mit Warnfarben; Tippen auf **Pakete** listet die verfügbaren System-Updates
+- Prozessor-Temperatur, CPU, RAM und Paket-Updates mit Warnfarben. Tippen auf **Pakete** listet die verfügbaren System-Updates
 - Netzwerkadresse und Laufzeit
-- App-Update-Zeile mit Button **Installieren**, wenn unterstützt
-- Aktualisieren, Neustart und Herunterfahren; Neustart und Herunterfahren verlangen ein zweites Tippen
+- App-Update-Zeile mit Button **Installieren** (falls unterstützt)
+- Aktualisieren, Neustart und Herunterfahren. Neustart und Herunterfahren verlangen ein zweites Tippen
 - Kompakte Darstellung für kleine Hochformat-Displays wie den Raspberry Pi 7" hochkant
-- Folgt dem Theme; leere Entitätsfelder blenden ihren Bereich aus
+- Folgt dem Theme. Leere Entitätsfelder blenden ihren Bereich aus
 
-Die Karte erscheint auf Deutsch, wenn Home Assistant auf Deutsch eingestellt ist, sonst auf Englisch.
+Ist Home Assistant auf Deutsch eingestellt, erscheint die Karte auf Deutsch. Sonst erscheint sie auf Englisch.
 
 ### Voraussetzungen
 
-- Home Assistant mit Custom-Card-Unterstützung und die TouchKio-Entitäten; die Karte richtet die Geräteintegration nicht selbst ein.
+- Home Assistant mit Custom-Card-Unterstützung und die TouchKio-Entitäten. Die Karte richtet die Geräteintegration nicht selbst ein.
 - Aktionen laufen mit den Rechten des angemeldeten Benutzers. Die Seitenauswahl zeigt nur Dashboards, die die Sitzung lesen darf. App-Installation, Neustart und Herunterfahren benötigen passende Geräteentitäten und Dienste.
 
-Unabhängiges Community-Projekt, ohne Verbindung zu TouchKio oder Home Assistant. Lizenz: [AGPL-3.0-only](https://github.com/BeGiBue/home-assistant-touchkio-card/blob/main/LICENSE).
+Unabhängiges Community-Projekt ohne Verbindung zu TouchKio oder Home Assistant. Lizenz: [AGPL-3.0-only](https://github.com/BeGiBue/home-assistant-touchkio-card/blob/main/LICENSE).
