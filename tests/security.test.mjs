@@ -45,7 +45,7 @@ test("package names and versions are escaped when expanded", () => {
 test("selection values and dashboard API titles and paths cannot escape attributes", () => {
   const card = new Card();
   card.hass = { states: { "select.theme": { state: attack, attributes: { options: [attack] } } } };
-  card.setConfig({ theme_entity: "select.theme" });
+  card.setConfig({ theme_entity: "select.theme", url_entity: "text.url" });
   card._pages = [{ title: attack, url_path: 'dash" onfocus="alert(1)', views: [{ title: attack, path: attack }] }];
   card._render();
   const html = card.shadowRoot.innerHTML;

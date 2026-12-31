@@ -159,6 +159,10 @@ async () => {
     check('Nachfrage übersteht neue Werte', btn(c.reboot_entity).classList.contains('arm') && text(btn(c.reboot_entity).querySelector('b')) === 'Nochmal tippen');
     btn(c.reboot_entity).click();
     await turn();
+    check('Neustart: ein Doppeltipp löst nichts aus', f.calls.length === 1 && btn(c.reboot_entity).classList.contains('arm'));
+    await turn(650);
+    btn(c.reboot_entity).click();
+    await turn();
     check('Neustart: zweiter Tipp sendet', f.calls.length === 2 && f.calls[1][2].entity_id === c.reboot_entity && btn(c.reboot_entity).classList.contains('sent'));
     // Installieren
     const inst = () => q(f.card, '[data-install]');
@@ -166,6 +170,10 @@ async () => {
     check('Installieren: erster Tipp fragt nach', f.calls.length === 2 && inst().classList.contains('arm') && text(inst()) === 'Nochmal tippen');
     s[c.memory_entity] = st('44', '%'); f.set(s);
     check('Installieren: Nachfrage übersteht neue Werte', inst().classList.contains('arm'));
+    inst().click();
+    await turn();
+    check('Installieren: ein Doppeltipp löst nichts aus', f.calls.length === 2 && inst().classList.contains('arm'));
+    await turn(650);
     inst().click();
     await turn();
     check('Installieren: zweiter Tipp sendet', f.calls.length === 3 && f.calls[2][0] === 'update' && f.calls[2][1] === 'install' && text(inst()) === 'Gesendet' && !inst().classList.contains('arm'));
@@ -252,7 +260,7 @@ async () => {
     clearTimeout(g.card._dt); g.card._drag = false;
   }
   {
-    const f = fixture({config: {refresh_entity: 'button.same', reboot_entity: 'button.same', shutdown_entity: 'button.same'}});
+    const f = fixture({config: {refresh_entity: 'button.same', reboot_entity: 'button.same', shutdown_entity: 'button.same'}, states: {...baseStates(), 'button.same': st('unknown')}});
     qa(f.card, '.act')[1].click();
     check('gleiche Entität an mehreren Schaltflächen: nur die getippte fragt nach', qa(f.card, '.act.arm').length === 1 && qa(f.card, '.act')[1].classList.contains('arm'));
   }
@@ -296,6 +304,10 @@ async () => {
     for (const k of Object.keys(s)) s[k] = st('unavailable');
     f.set(s);
     check('alles nicht verfügbar: Karte bleibt stehen, Werte zeigen Striche', qa(f.card, '.tiles .tile').length === 4 && qa(f.card, '.tiles .val b').every((b) => text(b) === '—'));
+    const shut = q(f.card, `[data-press="${c.shutdown_entity}"]`), re = q(f.card, `[data-press="${c.refresh_entity}"]`);
+    shut.click(); re.click(); re.querySelector('b').click();
+    await turn();
+    check('Gerät nicht erreichbar: Aktionen gesperrt, kein „Gesendet“', shut.disabled && re.disabled && f.calls.length === 0 && !/Gesendet/.test(text(q(f.card, '.foot'))));
     f.set({});
     check('fehlende Entitäten: kein Absturz', !!q(f.card, 'main'));
     f.set(baseStates());
@@ -304,6 +316,34 @@ async () => {
     check('Englisch: Texte folgen der Sprache', /Reboot|Restart/.test(text(q(e.card, `[data-press="${e.cfg.reboot_entity}"]`))) && text(q(e.card, '[data-install]')) === 'Install');
     const m = fixture({config: {reboot_entity: '', shutdown_entity: '', update_entity: '', url_entity: '', display_entity: '', kiosk_entity: '', theme_entity: '', keyboard_entity: ''}});
     check('abgewählte Entitäten: Bereiche entfallen', qa(m.card, '.act').length === 1 && !q(m.card, '.upd') && !q(m.card, '.pick') && !q(m.card, '.sl') && !q(m.card, '.ctl'));
+    // Voreingestellte Entitäten nur, wenn es sie gibt
+    const Card = customElements.get('touchkio-card'), entities = (x) => Object.keys(x).filter((y) => y.endsWith('_entity')).length;
+    check('Neue Karte: nur vorhandene Entitäten', entities(Card.getStubConfig()) === 0 && entities(Card.getStubConfig({states: baseStates()})) === 15 && Card.getStubConfig().confirm_actions === true);
+    const none = fixture({states: {}});
+    check('Ohne Entitäten: Hinweis statt leerer Kacheln', qa(none.card, '.tile, .act, .upd, .pick, .sl').length === 0 && text(q(none.card, '.setup')) === TK_I18N.de.setup);
+    const own = fixture({states: {}, config: {cpu_entity: 'sensor.weg'}});
+    check('Selbst gewählte Entität bleibt sichtbar, auch wenn sie fehlt', qa(own.card, '.tile').length === 1 && !q(own.card, '.setup'));
+    const late = fixture({states: {}}).card;
+    late.hass = {...late._hass, entities: {'sensor.touchkio_touchkio_processor_usage': {}}};
+    check('Startphase: Vorgabe ist nur im Register bekannt, Kachel bleibt sichtbar', qa(late, '.tile').length === 1);
+    const tone = (v, u) => { const x = baseStates(), g = fixture({states: x}); x[g.cfg.temperature_entity] = st(v, u); g.set({...x}); return q(g.card, `[data-more="${g.cfg.temperature_entity}"]`).className; };
+    check('Temperatur: Farben gelten in °C und °F', /primary/.test(tone(118, '°F')) && /warning/.test(tone(163, '°F')) && /error/.test(tone(180, '°F')) && /primary/.test(tone(48, '°C')) && /error/.test(tone(82, '°C')));
+    const I = TK_I18N, keys = Object.keys(I.en).join();
+    check('Alle Sprachen haben dieselben Texte, keiner ist leer', Object.keys(I).sort().join() === 'de,en,es,fr,it,pt,uk' && Object.values(I).every((t) => Object.keys(t).join() === keys && Object.values(t).every((v) => v.trim())));
+    const label = (language) => text(q(fixture({language}).card, '.title p'));
+    check('Regionale Varianten nutzen die Grundsprache, andere Englisch', label('pt-BR') === I.pt.subtitle && label('es-419') === I.es.subtitle && label('nl') === I.en.subtitle);
+    for (const language of Object.keys(I)) for (const width of [300, 350, 800]) {
+      const f = fixture({language, width}), c = f.cfg, bad = [];
+      const look = async () => {
+        await frames();
+        const r = hc(f.card).getBoundingClientRect();
+        bad.push(...qa(f.card, '.lbl, .pill, .pill b, .at b, .at small, .ut b, .title p, .slv, .tile .val b, .pkgs header b').filter((e) => e.clientWidth && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 3) || e.getBoundingClientRect().right > r.right).map((e) => text(e)));
+      };
+      f.set({...baseStates(), [c.network_entity]: st('10.0.0.4'), [c.kiosk_entity]: st('A', '', {options: ['A']})});
+      await look();
+      q(f.card, `[data-press="${c.reboot_entity}"]`).click(); q(f.card, '[data-install]').click(); q(f.card, '[data-pkgs]').click(); await look();
+      check(`${language}, ${width} px: Texte passen` + (bad.length ? ': ' + [...new Set(bad)].join(' | ') : ''), bad.length === 0);
+    }
     const k = fixture({config: {compact: 'on'}});
     check('Kompakt-Modus per Einstellung', hc(k.card).classList.contains('compact'));
     k.card.setConfig({compact: 'off'}); k.set(baseStates());
@@ -404,7 +444,7 @@ def main():
         page = browser.new_page(viewport={"width": 1200, "height": 1000})
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.set_content(PAGE)
-        page.add_script_tag(content=source)
+        page.add_script_tag(content=source.replace("const TK_I18N=", "const TK_I18N=window.TK_I18N=", 1))
         results = page.evaluate(TEST_JS)
         results.append({"name": "keine JavaScript-Fehler", "pass": not errors})
         if "--preview" in sys.argv:
