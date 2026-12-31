@@ -1019,6 +1019,9 @@ class TouchkioCard extends HTMLElement{
     .act.arm{background:color-mix(in srgb,var(--err) 18%,transparent);border-color:var(--err)}
     .act.arm .chip{--t:var(--err)}
     .act.sent{border-color:var(--ok)}.act.sent .chip{--t:var(--ok)}
+    /* Sehr schmal: Platz für Titel und Schaltfläche der Update-Zeile */
+    ha-card.slim .upd .chip{display:none}
+    .upd .ut b{overflow-wrap:anywhere}
     .act.arm .at b,.act.arm .at small{white-space:normal}
     .act:disabled{opacity:.45;cursor:default}
     .setup{padding:1em;color:var(--mut);line-height:1.4}
