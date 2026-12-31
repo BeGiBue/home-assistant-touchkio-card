@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.0 - 2026-12-31
+
+- Fixed: a quick double tap no longer triggers reboot, shutdown or installation. The confirming tap only counts after a short pause. / Behoben: Ein schneller Doppeltipp löst Neustart, Herunterfahren oder Installation nicht mehr aus. Der bestätigende Tipp zählt erst nach einer kurzen Pause.
+- Fixed: if the device cannot be reached, refresh, reboot and shutdown are locked. Previously the card reported "Sent". / Behoben: Ist das Gerät nicht erreichbar, sind Aktualisieren, Neustart und Herunterfahren gesperrt. Vorher meldete die Karte „Gesendet“.
+- Fixed: the temperature colors are also correct when Home Assistant shows °F. Previously the value was always red. / Behoben: Die Farben der Temperatur stimmen auch, wenn Home Assistant °F anzeigt. Vorher war der Wert immer rot.
+- Changed: values without an entity no longer appear as empty tiles, and new cards only start with entities that exist. Default entities are still used if they exist. Existing cards keep their settings: a tile that only shows "—" disappears when you clear its field in the editor. / Geändert: Werte ohne Entität erscheinen nicht mehr als leere Kacheln, und neue Karten starten nur mit vorhandenen Entitäten. Voreingestellte Entitäten nutzt die Karte weiterhin, wenn es sie gibt. Bestehende Karten behalten ihre Einstellungen: Eine Kachel, die nur „—“ zeigt, verschwindet, wenn du ihr Feld im Editor leerst.
+- New: French, Italian, Portuguese, Spanish and Ukrainian. / Neu: Französisch, Italienisch, Portugiesisch, Spanisch und Ukrainisch.
+
 ## 2.1.2 - 2026-11-20
 
 - Maintenance: test and build tools updated, no functional changes. / Wartung: Test- und Build-Werkzeuge aktualisiert, keine Änderungen an der Funktion.

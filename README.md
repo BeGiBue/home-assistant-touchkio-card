@@ -24,7 +24,7 @@ Home Assistant card for [TouchKio](https://github.com/leukipp/touchkio): control
 - Compact view for small portrait displays such as a Raspberry Pi 7" in portrait
 - Follows your theme. Empty entity fields hide their section
 
-The card uses German when Home Assistant is set to German and English otherwise.
+The card follows the language of Home Assistant: English, French, German, Italian, Portuguese, Spanish and Ukrainian. All other languages show English.
 
 ### Requirements
 
@@ -63,7 +63,7 @@ Home-Assistant-Karte für [TouchKio](https://github.com/leukipp/touchkio): Steue
 - Kompakte Darstellung für kleine Hochformat-Displays wie den Raspberry Pi 7" hochkant
 - Folgt dem Theme. Leere Entitätsfelder blenden ihren Bereich aus
 
-Ist Home Assistant auf Deutsch eingestellt, erscheint die Karte auf Deutsch. Sonst erscheint sie auf Englisch.
+Die Karte folgt der Sprache von Home Assistant: Deutsch, Englisch, Französisch, Italienisch, Portugiesisch, Spanisch und Ukrainisch. Bei allen anderen Sprachen erscheint sie auf Englisch.
 
 ### Voraussetzungen
 
